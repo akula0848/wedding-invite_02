@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Азамат & Диана - Үйлену тойына шақыру</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: {
+                50: '#fbf7e6',
+                100: '#f5ecce',
+                200: '#edd89b',
+                300: '#e4c064',
+                400: '#dbaa43',
+                500: '#c68e31',
+                600: '#a67026',
+                700: '#855622',
+                800: '#6e4521',
+                900: '#5a3a1f',
+              },
+              cream: '#FAFAFA',
+              dark: '#1A1A1A',
+            },
+            fontFamily: {
+              script: ['"Great Vibes"', 'cursive'],
+              serif: ['"Cormorant Garamond"', 'serif'],
+              sans: ['"Montserrat"', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #FAFAFA;
+        color: #1A1A1A;
+        scroll-behavior: smooth;
+      }
+      .fade-in-section {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        will-change: opacity, visibility;
+      }
+      .fade-in-section.is-visible {
+        opacity: 1;
+        transform: none;
+      }
+    </style>
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.2.0",
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+    "lucide-react": "https://esm.sh/lucide-react@0.263.1",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel" data-type="module">
+      import React, { useState, useEffect, useRef } from 'react';
+      import ReactDOM from 'react-dom/client';
+      import { Calendar, Clock, MapPin, HeartHandshake, Navigation } from 'lucide-react';
+
+      // --- FadeIn Component ---
+      const FadeIn = ({ children, className = '', id = '' }) => {
+        const [isVisible, setIsVisible] = useState(false);
+        const domRef = useRef(null);
+
+        useEffect(() => {
+          const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                setIsVisible(true);
+              }
+            });
+          });
+
+          const currentRef = domRef.current;
+          if (currentRef) {
+            observer.observe(currentRef);
+          }
+
+          return () => {
+            if (currentRef) {
+              observer.unobserve(currentRef);
+            }
+          };
+        }, []);
+
+        return (
+          <div
+            id={id}
+            className={`fade-in-section ${isVisible ? 'is-visible' : ''} ${className}`}
+            ref={domRef}
+          >
+            {children}
+          </div>
+        );
+      };
+
+      // --- Hero Component ---
+      const Hero = () => {
+        return (
+          <div className="relative w-full min-h-[90vh] md:min-h-screen flex flex-col justify-center items-center overflow-hidden bg-cream px-4 py-8 md:py-12">
+            <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none opacity-30">
+              <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-gold-100 rounded-full blur-[100px]"></div>
+              <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-gold-50 rounded-full blur-[100px]"></div>
+            </div>
+
+            <div className="z-10 text-center max-w-4xl mx-auto w-full flex flex-col items-center justify-center h-full animate-[fadeIn_1.5s_ease-in]">
+              <p className="font-sans text-gold-600 tracking-[0.3em] text-xs md:text-sm mb-6 md:mb-8 uppercase font-medium">
+                Үйлену тойына шақыру
+              </p>
+
+              <h1 className="font-script text-6xl md:text-8xl lg:text-9xl text-gray-900 mb-6 md:mb-10 leading-none drop-shadow-sm">
+                Азамат <span className="text-gold-400 text-5xl md:text-7xl align-middle">&</span> Диана
+              </h1>
+
+              <div className="w-16 md:w-24 h-px bg-gold-300 mx-auto mb-8 md:mb-10"></div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-12 w-full text-center items-start justify-center">
+                <div className="flex flex-col items-center">
+                  <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gold-50 flex items-center justify-center text-gold-500 mb-3">
+                    <Calendar size={20} />
+                  </div>
+                  <p className="font-serif text-xl md:text-2xl text-gray-900 font-semibold">15 Желтоқсан</p>
+                  <p className="font-serif text-lg text-gray-600">2025 Жыл</p>
+                </div>
+
+                <div className="flex flex-col items-center">
+                  <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gold-50 flex items-center justify-center text-gold-500 mb-3">
+                    <Clock size={20} />
+                  </div>
+                  <p className="font-serif text-xl md:text-2xl text-gray-900 font-semibold">19:00</p>
+                  <p className="font-serif text-lg text-gray-600">Кешкі ас</p>
+                </div>
+
+                <div className="flex flex-col items-center">
+                  <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gold-50 flex items-center justify-center text-gold-500 mb-3">
+                    <MapPin size={20} />
+                  </div>
+                  <p className="font-serif text-xl md:text-2xl text-gray-900 font-semibold">Қордай</p>
+                  <p className="font-serif text-lg text-gray-600">«Бахар» мейрамханасы</p>
+                </div>
+              </div>
+
+              <div className="mt-12 md:mt-16 opacity-60">
+                 <p className="font-sans text-xs text-gold-600 uppercase tracking-widest">Төмен сырғытыңыз</p>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      // --- Invitation Component ---
+      const Invitation = () => {
+        return (
+          <FadeIn id="invitation" className="py-12 md:py-20 px-6 max-w-3xl mx-auto text-center bg-white">
+            <div className="flex justify-center mb-6">
+              <HeartHandshake className="text-gold-400" size={32} strokeWidth={1} />
+            </div>
+            
+            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-8 leading-tight">
+              Құрметті қонақтар!
+            </h2>
+            
+            <div className="font-serif text-lg md:text-xl text-gray-700 space-y-4 leading-relaxed">
+              <p>
+                Сіздерді Азамат пен Диананың<br/>
+                шаңырақ көтеру тойына арналған<br/>
+                салтанатты кешке шын жүректен шақырамыз.
+              </p>
+              <p>
+                Сіздердің қатысуларыңыз біздің қуанышымызды еселей түспек.<br/>
+                Жаңа отбасының бақытты сәттеріне ортақтасып,<br/>
+                ақ тілектеріңізді арнауыңызды сұраймыз.
+              </p>
+            </div>
+            
+            <div className="mt-10 p-6 border border-gold-200 rounded-sm relative inline-block bg-gold-50/30">
+              <p className="font-script text-2xl md:text-3xl text-gold-600">
+                Қуанышымыздың куәсі болыңыздар!
+              </p>
+            </div>
+          </FadeIn>
+        );
+      };
+
+      // --- Countdown Component ---
+      const Countdown = () => {
+        const calculateTimeLeft = () => {
+          const weddingDate = new Date("2025-12-15T19:00:00").getTime();
+          const now = new Date().getTime();
+          const difference = weddingDate - now;
+
+          if (difference > 0) {
+            return {
+              days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+              hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+              minutes: Math.floor((difference / 1000 / 60) % 60),
+              seconds: Math.floor((difference / 1000) % 60),
+            };
+          }
+
+          return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+        };
+
+        const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
+
+        useEffect(() => {
+          const timer = setInterval(() => {
+            setTimeLeft(calculateTimeLeft());
+          }, 1000);
+
+          return () => clearInterval(timer);
+        }, []);
+
+        const TimeUnit = ({ value, label }) => (
+          <div className="flex flex-col items-center mx-3 md:mx-6 min-w-[60px]">
+            <span className="text-3xl md:text-4xl font-serif text-gray-800 font-medium">
+              {value < 10 ? `0${value}` : value}
+            </span>
+            <span className="text-[10px] md:text-xs font-sans uppercase tracking-widest text-gold-600 mt-2">
+              {label}
+            </span>
+          </div>
+        );
+
+        return (
+          <FadeIn className="py-16 bg-gold-50/50 text-center border-t border-gold-100">
+            <h3 className="font-script text-4xl md:text-5xl text-gray-800 mb-10">
+              Тойға дейін қалды
+            </h3>
+            <div className="flex justify-center items-center flex-wrap">
+              <TimeUnit value={timeLeft.days} label="Күн" />
+              <span className="text-2xl md:text-3xl font-serif text-gold-300 mb-6 mx-1">:</span>
+              <TimeUnit value={timeLeft.hours} label="Сағат" />
+              <span className="text-2xl md:text-3xl font-serif text-gold-300 mb-6 mx-1">:</span>
+              <TimeUnit value={timeLeft.minutes} label="Минут" />
+              <span className="text-2xl md:text-3xl font-serif text-gold-300 mb-6 mx-1">:</span>
+              <TimeUnit value={timeLeft.seconds} label="Секунд" />
+            </div>
+          </FadeIn>
+        );
+      };
+
+      // --- MapSection Component ---
+      const MapSection = () => {
+        const mapUrl = "https://www.google.com/maps/search/?api=1&query=Бахар+мейрамханасы+Қордай";
+
+        return (
+          <section className="relative w-full h-96 bg-gray-100 flex items-center justify-center overflow-hidden">
+            <div className="absolute inset-0 z-0">
+                <img 
+                  src="https://picsum.photos/1200/600?grayscale&blur=2" 
+                  alt="Map Location Background" 
+                  className="w-full h-full object-cover opacity-30"
+                />
+            </div>
+
+            <FadeIn className="z-10 bg-white p-8 shadow-xl max-w-md w-full mx-4 text-center rounded-sm">
+              <h3 className="font-serif text-2xl mb-2 text-gray-800">Мекен-жайымыз</h3>
+              <p className="font-sans text-gray-600 mb-6">«Бахар» мейрамханасы, Қордай</p>
+              
+              <a 
+                href={mapUrl} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center px-8 py-3 bg-gold-500 hover:bg-gold-600 text-white font-sans uppercase tracking-widest text-xs transition-colors duration-300 rounded-sm"
+              >
+                <Navigation size={16} className="mr-2" />
+                Картадан ашу
+              </a>
+            </FadeIn>
+          </section>
+        );
+      };
+
+      // --- Footer Component ---
+      const Footer = () => {
+        return (
+          <footer className="bg-white border-t border-gold-100 text-gray-800 py-12 text-center">
+            <div className="max-w-4xl mx-auto px-4">
+              <h2 className="font-script text-4xl md:text-5xl mb-4 text-gold-600">Азамат & Диана</h2>
+              <p className="font-serif text-lg italic text-gray-600 mb-6">
+                Күтеміз!
+              </p>
+              <div className="text-xs font-sans text-gold-400 uppercase tracking-widest">
+                2025 Wedding Invitation
+              </div>
+            </div>
+          </footer>
+        );
+      };
+
+      // --- App Component ---
+      function App() {
+        return (
+          <div className="min-h-screen flex flex-col font-sans text-gray-900 selection:bg-gold-200 selection:text-gold-800">
+            <Hero />
+            <main className="flex-grow">
+              <Invitation />
+              <Countdown />
+              <MapSection />
+            </main>
+            <Footer />
+          </div>
+        );
+      }
+
+      // --- Mount ---
+      const rootElement = document.getElementById('root');
+      if (!rootElement) {
+        throw new Error("Could not find root element to mount to");
+      }
+
+      const root = ReactDOM.createRoot(rootElement);
+      root.render(
+        <React.StrictMode>
+          <App />
+        </React.StrictMode>
+      );
+    </script>
+  </body>
+</html>
